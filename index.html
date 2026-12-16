@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matvii Lernseite</title>
+<meta name="claude:search" content="Eine bunte Deutsch-Lernseite für die 2. Klasse mit 100 Mini-Diktaten zum Hören oder Merken, Rätseln mit Buchstaben-Kärtchen, Buchstabensalat, Silben-Baustelle, Lückenwörtern, Namenwörter-Jagd und einer Lese-Schatzsuche. Kinder sammeln Sterne und schalten Tier-Sticker frei. Ähnlich wie Lernspiele zum Lesen und Rechtschreiben in der Grundschule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6dc,#14202f);--ink:light-dark(#1d2b3a,#f6f0e0);--card:light-dark(#ffffff,#1f2e44);--line:light-dark(#ecdcae,#34476a);--sky:#2465b0;--sun:#ffcd3a;--coral:#ff6a48;--ok:#239a52;--bad:#d93b30;--soft:light-dark(#5b6878,#b8c2d4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Andika",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.btn,.bar{font-family:"Baloo 2","Andika",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--sky);color:#fff;display:flex;align-items:center;gap:10px;padding:10px max(16px,calc((100% - 1100px)/2))}
+.bar h1{margin:0;font-size:26px;line-height:1;flex:1;cursor:pointer}
+.chip{background:rgba(255,255,255,.18);border:0;border-radius:99px;padding:6px 14px;font-weight:800;font-size:18px;color:#fff;min-height:44px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+</style>
+<header class="bar">
+  <h1 id="logo">Matvii Lernseite</h1>
+  <button class="chip" id="album-btn" aria-label="Sticker-Album">🦊 Sticker</button>
+  <button class="chip" id="star-btn" aria-label="Sterne">⭐ <span id="stars">0</span></button>
+</header>
+
+<style>
+.hero{background:linear-gradient(180deg,#7cc4ff 0%,#bfe6ff 62%,#8fd16a 62%,#5fae49 100%);border-radius:28px;padding:26px 22px 90px;position:relative;overflow:hidden;color:#10324f}
+.hero h2{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 8px}
+.hero p{margin:0;font-size:20px;max-width:34ch}
+.hero .sun{position:absolute;right:24px;top:18px;font-size:70px}
+.hero .deco{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:space-around;font-size:46px}
+.go{margin-top:16px;background:var(--coral);color:#fff;border:0;border-radius:18px;padding:12px 20px;font-size:21px;font-weight:800;box-shadow:0 5px 0 #b8432b}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
+.place{border:0;border-radius:24px;padding:18px;text-align:left;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.place:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.place .ic{font-size:52px;line-height:1}
+.place b{font-family:"Baloo 2",sans-serif;font-size:25px;line-height:1.1;display:block}
+.place small{font-size:16px;opacity:.95}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{border:0;border-radius:16px;padding:10px 18px;min-height:48px;font-weight:800;font-size:19px;background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #c99a12}
+.btn.blue{background:var(--sky);color:#fff;box-shadow:0 4px 0 #173f70}
+.btn.green{background:var(--ok);color:#fff;box-shadow:0 4px 0 #156638}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);border:2px solid var(--line)}
+.btn:disabled{opacity:.45}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+</style>
+
+<main id="app"><p>Die Lernseite lädt …</p></main>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top h2{margin:0;font-size:28px;line-height:1.1;flex:1}
+.prog{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .3s}
+.task{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:22px;text-align:center}
+.prompt{font-size:clamp(22px,4vw,30px);line-height:1.35;margin:4px auto 14px;max-width:30ch}
+.pic{font-size:72px;line-height:1.1;min-height:20px;margin:6px 0}
+.slots,.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.slot,.tile{min-width:52px;height:60px;padding:0 12px;border-radius:14px;font-size:30px;font-weight:700;font-family:"Andika",sans-serif}
+.slot{background:transparent;border:3px dashed var(--soft)}
+.slot.full{border-style:solid;border-color:var(--sky);background:light-dark(#e6f0fb,#22406a)}
+.tile{background:var(--sun);border:0;color:#3a2a00;box-shadow:0 4px 0 #c99a12}
+.tile.gone{visibility:hidden}
+.win .slot{border-color:var(--ok);background:light-dark(#dff5e7,#1d4a31)}
+.shake{animation:sh .45s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.fb{font-family:"Baloo 2",sans-serif;font-size:26px;min-height:40px;margin-top:10px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+</style>
+
+<style>
+.levels{display:grid;gap:14px}
+.lvl{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px}
+.lvl h3{margin:0 0 8px;font-size:22px}
+.lvl h3 span{color:var(--soft);font-size:17px;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.num{border:0;border-radius:14px;min-height:64px;background:light-dark(#eef3fa,#283a57);font-weight:700;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.num small{font-size:13px;color:#d79a00;letter-spacing:1px}
+.num.done{background:light-dark(#dff5e7,#1d4a31)}
+.mode{display:flex;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:5px}
+.mode button{border:0;border-radius:13px;padding:8px 14px;min-height:44px;background:transparent;font-weight:700;font-size:17px}
+.mode button.on{background:var(--sky);color:#fff}
+textarea{width:100%;min-height:120px;font:28px/1.5 "Andika",sans-serif;padding:14px;border-radius:18px;border:3px solid var(--line);background:light-dark(#fffdf6,#15233a);color:var(--ink);resize:vertical}
+.flash{font-size:clamp(26px,5vw,36px);background:light-dark(#fff3c4,#3b3417);border-radius:20px;padding:20px;margin:8px 0}
+.res{font-size:26px;line-height:1.6;text-align:left;background:light-dark(#f7f9fc,#18273e);border-radius:18px;padding:14px 18px;margin:10px 0}
+.res small{display:block;font-size:15px;color:var(--soft);font-family:"Baloo 2",sans-serif}
+.w-ok{color:var(--ok)}.w-bad{color:var(--bad);text-decoration:underline wavy;text-underline-offset:6px;font-weight:700}
+.big-stars{font-size:52px;letter-spacing:6px}
+.fix{display:grid;gap:10px;max-width:520px;margin:10px auto}
+.fix label{display:flex;gap:10px;align-items:center;font-size:24px}
+.fix label b{flex:1;text-align:right}
+.fix input{flex:1.3;font:26px "Andika",sans-serif;padding:8px 12px;border-radius:14px;border:3px solid var(--line);background:light-dark(#fffdf6,#15233a);color:var(--ink);width:100%}
+.fix input.ok{border-color:var(--ok);background:light-dark(#dff5e7,#1d4a31)}
+.note{font-size:16px;color:var(--soft)}
+</style>
+
+<style>
+.sent{font-size:clamp(26px,5vw,36px);line-height:1.6;margin:10px 0}
+.gap{display:inline-block;min-width:2.2em;border-bottom:4px solid var(--coral);color:var(--ok);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;max-width:560px;margin:16px auto 0}
+.opt{border:0;border-radius:18px;min-height:74px;font-size:30px;font-weight:700;background:light-dark(#eef3fa,#283a57);box-shadow:0 4px 0 var(--line)}
+.opt.pic{font-size:56px;min-height:96px}
+.opt.txt{font-size:22px}
+.opt.no{background:light-dark(#fde2df,#5a2520);opacity:.6}
+.opt.yes{background:light-dark(#dff5e7,#1d4a31)}
+.wd{border:0;background:transparent;font:inherit;padding:2px 6px;border-radius:10px;margin:0 1px}
+.wd.found{background:light-dark(#dff5e7,#1d4a31);color:var(--ok);font-weight:700}
+.wd.wrong{background:light-dark(#fde2df,#5a2520)}
+.path{display:flex;align-items:center;gap:4px;margin:4px 0 14px;overflow-x:auto;padding:6px 2px}
+.path span{flex:1;min-width:26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:18px}
+.path span.done{background:var(--sun)}
+.path span.here{background:var(--coral);transform:scale(1.25)}
+.story{font-size:24px;line-height:1.55;text-align:left;background:light-dark(#fff3c4,#3b3417);border-radius:18px;padding:16px 20px;max-width:640px;margin:0 auto 12px}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.album div{aspect-ratio:1;border-radius:20px;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font-size:46px}
+.album div.lock{filter:grayscale(1);opacity:.35;font-size:32px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{padding:8px;border-bottom:2px solid var(--line);text-align:left}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2b3a;color:#fff;padding:12px 20px;border-radius:16px;font-size:19px;z-index:20;max-width:90vw;text-align:center;font-family:"Baloo 2",sans-serif}
+.conf{position:fixed;top:-50px;font-size:34px;z-index:30;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+
+<script>
+{
+/* ---------- Daten ---------- */
+const STUFEN=['Erste Sätze','Namenwörter schreibt man groß','ei, eu und au','Wörter mit ie','sch, st und sp','Doppelte Mitlaute','ck und tz','ä, ö, ü und äu','Dehnungs-h und ß','Fragen, Ausrufe, zwei Sätze'];
+const DIKT=[
+'Mama malt.','Oma ruft Tim.','Ina hat ein Rad.','Das Sofa ist rot.','Tom malt eine Rose.','Lisa holt die Limo.','Der Hund ist da.','Ole ist mutig.','Wir malen ein Bild.','Lena hat Hunger.',
+'Die Katze sitzt auf dem Sofa.','Der Vogel singt im Baum.','Im Garten blüht eine Blume.','Mein Bruder hat einen Ball.','Die Sonne scheint heute.','Der Bus kommt gleich.','Papa kocht eine Suppe.','Das Auto ist blau.','Die Maus frisst Käse.','Wir gehen in den Wald.',
+'Das Ei ist weiß.','Mein Freund heißt Max.','Heute ist es heiß.','Die Maus läuft ins Haus.','Wir bauen ein Haus aus Holz.','Die Leute warten auf den Bus.','Das Feuer ist heiß.','Ich freue mich auf die Ferien.','Der Bauer hat drei Schweine.','Das Seil ist lang.',
+'Die Biene fliegt zur Blume.','Wir spielen im Garten.','Lisa liest ein Buch.','Der Brief liegt auf dem Tisch.','Ich habe vier Stifte.','Das Tier schläft im Stall.','Die Ziege frisst Gras.','Wir fliegen in den Urlaub.','Mein Lied ist schön.','Hier sieht es schön aus.',
+'Der Fisch schwimmt im Teich.','Die Schule fängt um acht Uhr an.','Wir springen über den Stein.','Der Stift liegt im Schrank.','Die Schnecke ist langsam.','Mein Schal ist warm.','Die Kinder spielen Fußball.','Der Stuhl steht am Tisch.','Wir schreiben einen Satz.','Ich spiele mit dem Stein.',
+'Der Hund bellt laut.','Mama trinkt eine Tasse Tee.','Die Puppe sitzt im Bett.','Im Sommer ist es warm.','Ich kann schnell rennen.','Die Wolle ist weich.','Der Teller ist voll.','Wir schwimmen im See.','Die Mutter ruft die Kinder.','Das Wasser ist nass.',
+'Der Bäcker backt Brot.','Die Katze sitzt auf der Decke.','Die Jacke hängt am Haken.','Der Zucker ist süß.','Der Spatz pickt Körner.','Mein Rock ist neu.','Die Mütze ist warm.','Die Schnecke kriecht über den Weg.','Ich habe einen Platz am Fenster.','Der Frosch hüpft in die Pfütze.',
+'Im Wald stehen viele Bäume.','Die Äpfel sind rot.','Die Mäuse laufen schnell.','Ich wasche meine Hände.','Die Vögel singen laut.','Der Löwe brüllt.','Meine Füße sind kalt.','Die Blätter fallen im Herbst.','Das Mädchen lacht.','Die Räder sind schmutzig.',
+'Wir fahren mit der Bahn.','Der Lehrer zählt die Kinder.','Ich gehe zu Fuß zur Schule.','Das Huhn legt ein Ei.','Die Uhr zeigt zehn Uhr.','Mein Zahn wackelt.','Die Straße ist sehr lang.','Im Winter ist es kühl.','Die Kuh steht auf der Wiese.','Wir wohnen in einem großen Haus.',
+'Kommst du mit zum Spielplatz?','Wo ist meine Mütze? Sie liegt im Flur.','Pass auf! Das Glas ist voll.','Heute regnet es. Wir bleiben im Haus.','Hast du Hunger? Ich habe ein Brot.','Der Ball rollt weg. Tim rennt hinterher.','Wann beginnt die Pause? Gleich!','Lisa hat Geburtstag. Sie bekommt ein Fahrrad.','Im Herbst fliegen die Vögel in den Süden.','Ich lese gern. Mein Buch ist spannend.'];
+
+const RAETSEL=[
+['Ich bin gelb und krumm. Affen essen mich gern.','Banane','🍌'],['Ich habe vier Beine und kann bellen.','Hund','🐶'],['Ich scheine am Tag hell am Himmel.','Sonne','☀️'],['Ich bin rund und rolle. Beim Fußball trittst du mich.','Ball','⚽'],['Ich bin kalt und weiß. Im Winter falle ich vom Himmel.','Schnee','❄️'],['Ich habe viele Seiten, aber keine Beine. Man kann mich lesen.','Buch','📖'],['Ich miaue und fange Mäuse.','Katze','🐱'],['Ich bin orange und lang. Hasen knabbern mich gern.','Möhre','🥕'],['Ich habe Zeiger und sage dir, wie spät es ist.','Uhr','⏰'],['Ich bin rund, rot oder grün und wachse am Baum. Oft liege ich in der Brotdose.','Apfel','🍎'],
+['Ich habe zwei Räder und eine Klingel.','Fahrrad','🚲'],['Ich lebe im Wasser und habe Flossen.','Fisch','🐟'],['Ich leuchte in der Nacht am Himmel. Manchmal bin ich rund.','Mond','🌙'],['Ich gebe Milch und mache Muh.','Kuh','🐄'],['Du trägst mich auf dem Kopf, wenn es kalt ist.','Mütze','🧢'],['Ich fliege von Blume zu Blume und mache Honig.','Biene','🐝'],['Ich habe einen Stamm, Äste und Blätter.','Baum','🌳'],['Ich bin nass und falle aus den Wolken.','Regen','🌧️'],['Ich hoppele und habe lange Ohren.','Hase','🐰'],['Mit mir schreibst du in dein Heft.','Stift','✏️'],
+['Ich habe ein Dach, Fenster und eine Tür. Du wohnst in mir.','Haus','🏠'],['Ich lege Eier und mache Gack.','Huhn','🐔'],['Ich bin ein riesiges graues Tier mit einem Rüssel.','Elefant','🐘'],['Ich bin kalt und süß. Im Sommer schleckst du mich.','Eis','🍦'],['Ich habe acht Beine und baue ein Netz.','Spinne','🕷️'],['Ich bin grün, sitze am Teich und quake.','Frosch','🐸'],['Ich bin braun und süß und schmelze in der Hand.','Schokolade','🍫'],['Ich fahre auf Schienen und habe viele Wagen.','Zug','🚂'],['Du schläfst jede Nacht in mir.','Bett','🛏️'],['Ich trage eine Krone und wohne im Schloss.','König','👑']];
+
+const SALAT=[['Hund','🐶'],['Katze','🐱'],['Maus','🐭'],['Haus','🏠'],['Baum','🌳'],['Ball','⚽'],['Auto','🚗'],['Sonne','☀️'],['Mond','🌙'],['Stern','⭐'],['Fisch','🐟'],['Apfel','🍎'],['Banane','🍌'],['Buch','📖'],['Blume','🌸'],['Vogel','🐦'],['Hase','🐰'],['Ente','🦆'],['Kuh','🐄'],['Pferd','🐴'],['Schaf','🐑'],['Igel','🦔'],['Eis','🍦'],['Kuchen','🍰'],['Brot','🍞'],['Käse','🧀'],['Zug','🚂'],['Schiff','🚢'],['Rakete','🚀'],['Wolke','☁️'],['Herz','❤️'],['Schuh','👟'],['Hose','👖'],['Uhr','⏰'],['Schlüssel','🔑'],['Brille','👓'],['Kerze','🕯️'],['Glocke','🔔'],['Tomate','🍅'],['Kirsche','🍒'],['Löwe','🦁'],['Affe','🐒'],['Schnecke','🐌'],['Pilz','🍄'],['Geschenk','🎁']];
+
+const SILBEN=[['Ba-na-ne','🍌'],['To-ma-te','🍅'],['Ra-ke-te','🚀'],['Blu-me','🌸'],['Son-ne','☀️'],['Kat-ze','🐱'],['Ha-se','🐰'],['En-te','🦆'],['Vo-gel','🐦'],['Schne-cke','🐌'],['Ap-fel','🍎'],['Ku-chen','🍰'],['Kir-sche','🍒'],['Bril-le','👓'],['Ker-ze','🕯️'],['Glo-cke','🔔'],['Schlüs-sel','🔑'],['Wol-ke','☁️'],['Lö-we','🦁'],['Af-fe','🐒'],['Gi-raf-fe','🦒'],['E-le-fant','🐘'],['Kro-ko-dil','🐊'],['Schmet-ter-ling','🦋'],['Ge-schenk','🎁'],['Fahr-rad','🚲'],['Re-gen-bo-gen','🌈'],['Pin-gu-in','🐧'],['Scho-ko-la-de','🍫'],['Te-le-fon','☎️'],['Ka-rot-te','🥕'],['Bur-ger','🍔']];
+
+const LUECKE=[
+['Wir machen ein Sp__l.','ie',['i','ei']],['Die B__ne summt.','ie',['i','ei']],['Oma schreibt einen Br__f.','ie',['i','ei']],['Der Hund ist ein T__r.','ie',['i','ih']],['Im Sommer esse ich __s.','Ei',['Ai','Ie']],['Das Schw__n grunzt.','ei',['ai','ie']],['Lena trägt ein rotes Kl__d.','ei',['ai','ie']],['Wir wohnen in einem H__s.','au',['eu','ou']],['Das F__er ist heiß.','eu',['äu','oi']],['Im Wald stehen viele B__me.','äu',['eu','oi']],['Die M__se fressen Käse.','äu',['eu','oi']],
+['Die Ka__e schnurrt.','tz',['z','zz']],['Im Winter trage ich eine Mü__e.','tz',['z']],['Ich springe in die Pfü__e.','tz',['z']],['Mein Her__ klopft schnell.','z',['tz']],['Die Glo__e läutet.','ck',['k','kk']],['Ich ziehe meine Ja__e an.','ck',['k']],['Die Schne__e ist langsam.','ck',['k']],['Wir sitzen auf der Ban__.','k',['ck']],['Der Hund be__t laut.','ll',['l']],['Die So__e scheint.','nn',['n']],
+['Ich trinke eine Ta__e Kakao.','ss',['s','ß']],['Das Wasser ist na__.','ss',['s','ß']],['Wir gehen über die Stra__e.','ß',['ss','s']],['Ich gehe zu Fu__.','ß',['ss','s']],['Der Fi__ schwimmt im Teich.','sch',['ch','sh']],['Ich __reibe einen Brief.','sch',['ch','sh']],['Die Kuh steht auf der Wie__e.','s',['ss','ß']],['Wir f__ren mit dem Auto.','ah',['a','aa']],['Das H__n legt ein Ei.','uh',['u','uu']],['Der L__rer ist nett.','eh',['e','ee']],['Wir trinken T__.','ee',['e','eh']],['Im Z__ schläft ein Löwe.','oo',['o','oh']]];
+
+const NOMEN=['der *hund* spielt mit dem *ball*.','die *oma* backt einen *kuchen*.','im *garten* wächst eine *blume*.','der *vogel* sitzt auf dem *dach*.','meine *schwester* liest ein *buch*.','die *kinder* gehen in die *schule*.','der *bäcker* verkauft *brot*.','am *himmel* leuchtet der *mond*.','das *pferd* frisst *heu*.','der *papa* repariert das *fahrrad*.','im *winter* bauen wir einen *schneemann*.','die *katze* trinkt *milch*.','der *frosch* springt in den *teich*.','meine *freundin* hat eine neue *jacke*.','der *zug* fährt durch den *tunnel*.','die *biene* fliegt zur *blüte*.','im *zoo* sehen wir einen *elefanten*.','der *lehrer* schreibt an die *tafel*.','die *ente* schwimmt auf dem *see*.','mein *opa* trinkt *kaffee* in der *küche*.'];
+
+const BILD=[
+['Tippe auf das Tier, das fliegen kann.','🐦',['🐶','🐟','🐢']],['Tippe auf das Obst, das gelb ist.','🍌',['🍎','🍒','🍇']],['Tippe auf das, was auf dem Wasser fährt.','🚢',['🚗','🚲','🚂']],['Was brauchst du, wenn es regnet?','☂️',['🕶️','⚽','🍦']],['Tippe auf das Tier, das im Wasser lebt.','🐟',['🐈','🐓','🐄']],['Womit schreibst du in dein Heft?','✏️',['🍴','🔑','🧦']],['Was leuchtet in der Nacht am Himmel?','🌙',['☀️','🌈','🌳']],['Tippe auf das Tier mit dem langen Hals.','🦒',['🐷','🐭','🐸']],['Was schleckst du gern, wenn dir heiß ist?','🍦',['🍲','☕','🍞']],['Was ziehst du an, wenn es kalt ist?','🧣',['🩳','👙','🕶️']],
+['Welches Tier legt Eier?','🐔',['🐶','🐄','🐷']],['Was wächst im Garten und duftet?','🌹',['🪨','🚗','📱']],['Womit kann man telefonieren?','📱',['📚','🎸','🧸']],['Womit kann man Musik machen?','🎸',['🥕','🧽','🍞']],['Tippe auf das Tier mit schwarzen und weißen Streifen.','🦓',['🐌','🐢','🐑']],['Welches Gemüse ist orange?','🥕',['🥦','🥒','🍆']],['Was trägst du an den Füßen?','👟',['🎩','🧤','👓']],['Tippe auf das Tier, das Honig mag und ein dickes Fell hat.','🐻',['🐟','🐦','🐌']],['Was fährt auf Schienen?','🚂',['🚌','🚕','🛵']],['Was ist rund und rollt?','⚽',['📦','📕','🧱']],
+['Tippe auf das Tier, das sein Haus auf dem Rücken trägt.','🐌',['🐇','🐎','🐕']],['Was baut man im Winter aus Schnee?','⛄',['🔥','☀️','🍫']],['Womit schneidest du Papier?','✂️',['🥄','🖌️','🧲']],['Tippe auf das Tier, das Nüsse sammelt.','🐿️',['🐳','🐍','🦀']],['Was gibt dir Licht im Dunkeln?','🔦',['🧸','🎁','📦']],['Lies genau: Tippe auf den grünen Kreis.','🟢',['🔴','🟡','🔵']],['Tippe auf das Tier, das Muh macht.','🐄',['🐑','🐐','🐖']],['Was backt der Bäcker?','🥨',['🧦','🪁','⚽']],['Tippe auf das Tier, das am Teich quakt.','🐸',['🐱','🐶','🐭']],['Womit malst du ein Bild?','🖍️',['🍴','🔨','🧽']]];
+
+const GESCH=[
+['Tim hat einen kleinen Hund. Der Hund heißt Bello. Bello spielt gern mit einem roten Ball.','Wie heißt der Hund?','Bello',['Tim','Bruno']],
+['Lena geht in den Zoo. Dort sieht sie einen Affen. Der Affe isst eine Banane.','Was isst der Affe?','eine Banane',['einen Apfel','eine Möhre']],
+['Heute regnet es. Mia zieht ihre Gummistiefel an. Dann springt sie in eine Pfütze.','Was zieht Mia an?','Gummistiefel',['Sandalen','Hausschuhe']],
+['Opa hat Geburtstag. Er wird 70 Jahre alt. Alle essen Kuchen.','Wie alt wird Opa?','70 Jahre',['7 Jahre','17 Jahre']],
+['Am Morgen frühstückt Ben. Er isst ein Brot mit Käse. Dazu trinkt er Milch.','Was trinkt Ben?','Milch',['Saft','Tee']],
+['Die Katze Mimi schläft am Tag auf dem Sofa. In der Nacht jagt sie Mäuse.','Wann jagt Mimi Mäuse?','in der Nacht',['am Morgen','am Mittag']],
+['Paul und Emma bauen eine Sandburg. Plötzlich kommt eine große Welle. Die Burg ist weg!','Was macht die Sandburg kaputt?','eine Welle',['ein Hund','der Wind']],
+['Im Herbst fallen die Blätter. Sara sammelt rote und gelbe Blätter. Sie klebt sie in ihr Heft.','Wohin klebt Sara die Blätter?','in ihr Heft',['an die Tür','an das Fenster']],
+['Jonas hat drei Fische. Ein Fisch ist orange. Zwei Fische sind blau.','Wie viele Fische sind blau?','zwei',['drei','einer']],
+['Lisa hat ihre Brotdose vergessen. Ihr Freund Ali teilt sein Brot mit ihr. Lisa freut sich.','Wer teilt sein Brot?','Ali',['Lisa','die Lehrerin']]];
+
+const STICKER=['🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🐦','🦉','🦄','🐝','🦋','🐞','🐢','🐙','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦘','🦔','🦥','🦦','🦩','🦚','🐲','🦖','🦕','🌈'];
+
+const GAMES={
+ raetsel:{t:'Rätsel-Höhle',ic:'🔦',c:'#7a4bc2',d:'Lies das Rätsel und lege das Lösungswort.',items:RAETSEL},
+ salat:{t:'Buchstabensalat',ic:'🥗',c:'#e0782b',d:'Bring die Buchstaben in die richtige Reihenfolge.',items:SALAT},
+ silben:{t:'Silben-Baustelle',ic:'🧱',c:'#c2452f',d:'Baue Wörter aus Silben.',items:SILBEN},
+ luecke:{t:'Lücken-Detektiv',ic:'🔍',c:'#1f8a8a',d:'Welche Buchstaben fehlen? ie, ck, tz, ss …',items:LUECKE},
+ nomen:{t:'Namenwörter-Jagd',ic:'🎯',c:'#2f7d3d',d:'Finde alle Namenwörter. Sie werden groß!',items:NOMEN},
+ bild:{t:'Lese-Schatzinsel',ic:'🏝️',c:'#1f6fb8',d:'Lies genau und segle zum Schatz.',items:BILD},
+ gesch:{t:'Geschichten-Insel',ic:'📜',c:'#9a6a1f',d:'Lies kleine Geschichten und beantworte Fragen.',items:GESCH}
+};
+
+/* ---------- Speicher ---------- */
+const KEY='matvii_lernseite_v1';
+let S={name:'Matvii',dikt:{},solved:{},mode:'hoer'};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Helfer ---------- */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const total=()=>Object.values(S.dikt).reduce((a,b)=>a+b,0)+Object.values(S.solved).reduce((a,b)=>a+b.length,0);
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function upd(){$('#stars').textContent=total();}
+let toastT;
+function toast(msg){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);}t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800);}
+let ac;
+function tone(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const t=ac.currentTime;o.frequency.setValueAtTime(ok?660:200,t);if(ok)o.frequency.setValueAtTime(880,t+.12);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.36);}catch(e){}}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const em=['⭐','🎉','🌟','✨','🎈'];for(let i=0;i<28;i++){const s=document.createElement('span');s.className='conf';s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3000);}}
+function stickerCheck(before){const a=Math.floor(before/10),b=Math.floor(total()/10);if(b>a&&b<=STICKER.length){setTimeout(()=>{toast('Neuer Sticker: '+STICKER[b-1]+' Schau ins Album!');confetti();},900);}upd();}
+const top=(title,back='home')=>`<div class="top"><button class="btn ghost" data-back="${back}">← Zurück</button><h2>${title}</h2></div>`;
+function bindBack(){app.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}go(b.dataset.back)});}
+function v(html){app.innerHTML=html;bindBack();window.scrollTo(0,0);}
+
+/* ---------- Vorlesen ---------- */
+let voice=null;
+const hasTTS='speechSynthesis' in window;
+function pickVoice(){if(!hasTTS)return;const vs=speechSynthesis.getVoices();voice=vs.find(x=>/^de[-_]DE/i.test(x.lang))||vs.find(x=>/^de/i.test(x.lang))||null;}
+if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(text,rate,onend){if(!hasTTS){toast('Vorlesen klappt auf diesem Gerät nicht. Nimm das Blitz-Diktat!');return;}const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';if(voice)u.voice=voice;u.rate=rate||.8;if(onend)u.onend=onend;speechSynthesis.speak(u);}
+const tok=t=>t.match(/[A-Za-zÄÖÜäöüß]+|[.!?,]/g)||[];
+const PN={'.':'Punkt','?':'Fragezeichen','!':'Ausrufezeichen',',':'Komma'};
+function sayWords(sentence){if(!hasTTS){say('');return;}speechSynthesis.cancel();const ts=tok(sentence);let i=0;const run=()=>{if(i>=ts.length)return;const t=ts[i++];say(PN[t]||t,.7,()=>setTimeout(run,700));};run();}
+
+/* ---------- Navigation ---------- */
+function go(where){
+ if(where==='home')home();else if(where==='diktate')diktList();else if(where==='album')album();else if(where==='eltern')eltern();
+}
+$('#logo').onclick=()=>go('home');
+$('#album-btn').onclick=()=>go('album');
+$('#star-btn').onclick=()=>go('album');
+
+/* ---------- Startseite ---------- */
+function nextDikt(){for(let i=0;i<DIKT.length;i++)if(!S.dikt[i])return i;return 0;}
+function home(){
+ const n=nextDikt();
+ const places=Object.entries(GAMES).map(([k,g])=>`<button class="place" style="background:${g.c}" data-g="${k}"><span class="ic">${g.ic}</span><span><b>${g.t}</b><small>${g.d}</small></span></button>`).join('');
+ v(`<section class="hero"><span class="sun">☀️</span><h2>Hallo ${esc(S.name)}!</h2><p>Wohin geht dein Abenteuer heute? Sammle Sterne und finde alle Tier-Sticker.</p><button class="go" id="next">✏️ Weiter mit Diktat ${n+1}</button><div class="deco"><span>🌳</span><span>🏡</span><span>🐕</span><span>🌻</span><span>🌳</span></div></section>
+ <div class="map"><button class="place" style="background:#24508f" data-g="diktate"><span class="ic">📝</span><span><b>Diktat-Werkstatt</b><small>100 kleine Diktate zum Hören oder Merken.</small></span></button>${places}</div>
+ <div class="links"><button class="btn" id="alb">🦊 Sticker-Album</button><button class="btn ghost" id="elt">👪 Für Erwachsene</button></div>`);
+ $('#next').onclick=()=>diktat(n);
+ app.querySelectorAll('.place').forEach(b=>b.onclick=()=>b.dataset.g==='diktate'?diktList():startSession(b.dataset.g));
+ $('#alb').onclick=album;$('#elt').onclick=eltern;
+}
+
+/* ---------- Diktate ---------- */
+function modeBox(){return `<div class="mode" role="group" aria-label="Diktat-Art"><button data-m="hoer" class="${S.mode==='hoer'?'on':''}">🔊 Hör-Diktat</button><button data-m="blitz" class="${S.mode==='blitz'?'on':''}">👀 Blitz-Diktat</button></div>`;}
+function bindMode(cb){app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();cb();});}
+function diktList(){
+ const lv=STUFEN.map((s,l)=>{const ids=[...Array(10)].map((_,k)=>l*10+k);const done=ids.filter(i=>S.dikt[i]).length;return `<div class="lvl"><h3>Stufe ${l+1}: ${s} <span>· ${done} von 10</span></h3><div class="nums">${ids.map(i=>`<button class="num ${S.dikt[i]?'done':''}" data-d="${i}">${i+1}<small>${S.dikt[i]?starTxt(S.dikt[i]):''}</small></button>`).join('')}</div></div>`}).join('');
+ v(`${top('📝 Diktat-Werkstatt')}<div class="row" style="justify-content:flex-start;margin:0 0 14px">${modeBox()}</div><p class="note">Hör-Diktat: Das Gerät liest vor. Blitz-Diktat: Du liest den Satz, merkst ihn dir und schreibst ihn auswendig.</p><div class="levels">${lv}</div>`);
+ bindMode(diktList);
+ app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>diktat(+b.dataset.d));
+}
+function diktat(id){
+ const s=DIKT[id];const lvl=Math.floor(id/10);
+ let peeked=false;
+ const hoer=S.mode==='hoer';
+ v(`${top('Diktat '+(id+1),'diktate')}<div class="row" style="justify-content:space-between;margin:0 0 12px"><span class="note">Stufe ${lvl+1}: ${STUFEN[lvl]}</span>${modeBox()}</div>
+ <section class="task" id="dk">
+  ${hoer?`<div class="prompt">Hör gut zu und schreibe den Satz auf.</div><div class="row"><button class="btn blue" id="p1">🔊 Ganzer Satz</button><button class="btn ghost" id="p2">🐢 Wort für Wort</button></div>`
+       :`<div class="prompt" id="bp">Lies den Satz. Merke ihn dir gut!</div><div class="flash" id="fl">${esc(s)}</div><div class="row"><button class="btn blue" id="mem">🙈 Gemerkt!</button><button class="btn ghost" id="peek" hidden>👀 Noch einmal kurz schauen</button></div>`}
+  <div id="wr" ${hoer?'':'hidden'} style="margin-top:16px"><textarea id="ta" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Hier schreiben" placeholder="Hier schreiben …"></textarea>
+  <div class="row"><button class="btn green" id="chk" disabled>✔ Fertig</button></div></div>
+ </section>`);
+ bindMode(()=>diktat(id));
+ const ta=$('#ta');
+ ta.oninput=()=>$('#chk').disabled=!ta.value.trim();
+ if(hoer){$('#p1').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}say(s,.8)};$('#p2').onclick=()=>sayWords(s);}
+ else{
+  $('#mem').onclick=()=>{$('#fl').hidden=true;$('#mem').hidden=true;$('#bp').textContent='Jetzt schreibe den Satz auswendig.';$('#wr').hidden=false;$('#peek').hidden=false;ta.focus();};
+  $('#peek').onclick=()=>{if(peeked)return;peeked=true;$('#fl').hidden=false;$('#peek').disabled=true;setTimeout(()=>$('#fl').hidden=true,3000);};
+ }
+ $('#chk').onclick=()=>check(id,ta.value,peeked);
+}
+function lcs(a,b){const n=a.length,m=b.length,L=[...Array(n+1)].map(()=>new Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);const A=new Set(),B=new Set();let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){A.add(i);B.add(j);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++;}return{A,B};}
+function show(ts,ok){return ts.map((t,i)=>{const p=/[.!?,]/.test(t);const c=ok.has(i)?'w-ok':'w-bad';return (p||i===0?'':' ')+`<span class="${c}">${esc(t)}</span>`}).join('');}
+function check(id,typed,peeked){
+ try{speechSynthesis.cancel()}catch(e){}
+ const a=tok(DIKT[id]),b=tok(typed);const {A,B}=lcs(a,b);
+ const err=Math.max(a.length-A.size,b.length-B.size);
+ let st=err===0?3:err<=2?2:1;if(peeked&&st>2)st=2;
+ const before=total();if(st>(S.dikt[id]||0))S.dikt[id]=st;save();stickerCheck(before);
+ const wrong=[...new Set(a.filter((t,i)=>!A.has(i)&&/[A-Za-zÄÖÜäöüß]/.test(t)))];
+ const missP=a.some((t,i)=>!A.has(i)&&/[.!?,]/.test(t));
+ const caseHint=wrong.some(w=>b.some((t,j)=>!B.has(j)&&t.toLowerCase()===w.toLowerCase()));
+ const tips=[];if(caseHint)tips.push('Achte auf Groß- und Kleinschreibung!');if(missP)tips.push('Vergiss die Satzzeichen nicht.');
+ tone(err===0);if(err===0)confetti();
+ v(`${top('Diktat '+(id+1),'diktate')}<section class="task"><div class="big-stars">${starTxt(st)}</div>
+  <div class="fb ${err?'no':'ok'}">${err===0?'Fehlerfrei! Super gemacht!':err===1?'Nur 1 Fehler. Toll!':err+' Fehler. Du schaffst das!'}</div>
+  ${tips.length?`<p class="note">${tips.join(' ')}</p>`:''}
+  <div class="res"><small>So hast du geschrieben:</small>${show(b,B)||'–'}</div>
+  <div class="res"><small>So ist es richtig:</small>${show(a,A)}</div>
+  ${wrong.length?`<h3>Berichtigung: Schreibe jedes Wort einmal richtig ab.</h3><div class="fix">${wrong.map((w,k)=>`<label><b>${esc(w)}</b><input data-w="${esc(w)}" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="${esc(w)} abschreiben"></label>`).join('')}</div>`:''}
+  <div class="row"><button class="btn ghost" id="again">↺ Nochmal schreiben</button><button class="btn green" id="nx" ${wrong.length?'disabled':''}>Nächstes Diktat →</button></div>
+ </section>`);
+ const ins=[...app.querySelectorAll('.fix input')];
+ ins.forEach(inp=>inp.oninput=()=>{const ok=inp.value.trim()===inp.dataset.w;inp.classList.toggle('ok',ok);if(ok)tone(true);$('#nx').disabled=!ins.every(x=>x.classList.contains('ok'));});
+ $('#again').onclick=()=>diktat(id);
+ $('#nx').onclick=()=>id<DIKT.length-1?diktat(id+1):diktList();
+}
+
+/* ---------- Spiel-Runden ---------- */
+let ses=null;
+function startSession(g){const n=GAMES[g].items.length,done=new Set(S.solved[g]||[]),all=[...Array(n).keys()];const order=shuf(all.filter(i=>!done.has(i))).concat(shuf(all.filter(i=>done.has(i))));ses={g,list:order.slice(0,10),pos:0,neu:0};showItem();}
+function markSolved(){const g=ses.g,id=ses.list[ses.pos];const arr=S.solved[g]||(S.solved[g]=[]);if(!arr.includes(id)){const before=total();arr.push(id);ses.neu++;save();stickerCheck(before);}}
+function nextItem(){ses.pos++;ses.pos>=ses.list.length?endSession():showItem();}
+function head(){const g=GAMES[ses.g];return `${top(g.ic+' '+g.t)}<div class="prog" aria-label="Aufgabe ${ses.pos+1} von ${ses.list.length}"><i style="width:${ses.pos/ses.list.length*100}%"></i></div>`;}
+function doneRow(msg){return `<div class="fb ok">${msg}</div><div class="row"><button class="btn green" id="nx">Weiter →</button></div>`;}
+function bindNext(){$('#nx').onclick=nextItem;$('#nx').focus();}
+const PRAISE=['Super!','Klasse!','Richtig!','Toll gemacht!','Prima!','Spitze!','Genau!'];
+const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)]+' 🎉';
+function showItem(){const g=ses.g,it=GAMES[g].items[ses.list[ses.pos]];
+ if(g==='raetsel')tiles(it[1].split(''),randLetters(2,it[1]),`<div class="prompt">${esc(it[0])}</div>`,'',it[2]);
+ else if(g==='salat')tiles(it[0].split(''),[],`<div class="prompt">Welches Wort ist das?</div>`,it[1],it[1]);
+ else if(g==='silben'){const p=it[0].split('-');const ex=shuf(SILBEN.flatMap(x=>x[0].split('-')).filter(x=>!p.includes(x))).slice(0,2);tiles(p,ex,`<div class="prompt">Baue das Wort aus Silben.</div>`,it[1],it[1]);}
+ else if(g==='luecke')luecke(it);else if(g==='nomen')nomen(it);else bildFrage(it,g);
+}
+function randLetters(n,w){const abc='abdefghiklmnoprstuz'.split('').filter(c=>!w.toLowerCase().includes(c));return shuf(abc).slice(0,n);}
+
+/* Buchstaben- und Silben-Kärtchen */
+function tiles(parts,extras,prompt,pic,solvedPic){
+ const all=shuf(parts.concat(extras)).map((t,i)=>({t,i}));let placed=[],won=false;
+ v(`${head()}<section class="task">${prompt}<div class="pic" id="pic">${pic}</div><div class="slots" id="sl"></div><div class="tiles" id="tl"></div><div class="row"><button class="btn ghost" id="hint">💡 Tipp</button><button class="btn ghost" id="clr">↺ Löschen</button></div><div id="fb"></div></section>`);
+ const draw=()=>{$('#sl').innerHTML=parts.map((p,k)=>`<button class="slot ${placed[k]!=null?'full':''}" data-k="${k}" aria-label="Feld ${k+1}">${placed[k]!=null?esc(all[placed[k]].t):''}</button>`).join('');$('#tl').innerHTML=all.map(x=>`<button class="tile ${placed.includes(x.i)?'gone':''}" data-i="${x.i}">${esc(x.t)}</button>`).join('');};
+ const firstWrong=()=>parts.findIndex((p,k)=>placed[k]==null||all[placed[k]].t!==p);
+ const test=()=>{if(placed.length<parts.length)return;const w=firstWrong();
+  if(w===-1){won=true;$('#sl').classList.add('win');$('#pic').textContent=solvedPic;tone(true);markSolved();$('#fb').innerHTML=doneRow(praise());$('#hint').hidden=$('#clr').hidden=true;bindNext();}
+  else{tone(false);$('#sl').classList.add('shake');setTimeout(()=>{$('#sl').classList.remove('shake');placed=placed.slice(0,w);draw();},600);}};
+ $('#tl').onclick=e=>{const b=e.target.closest('.tile');if(!b||won)return;const i=+b.dataset.i;if(placed.includes(i)||placed.length>=parts.length)return;placed.push(i);draw();test();};
+ $('#sl').onclick=e=>{const b=e.target.closest('.slot');if(!b||won)return;const k=+b.dataset.k;if(placed[k]==null)return;placed.splice(k,1);draw();};
+ $('#clr').onclick=()=>{placed=[];draw();};
+ $('#hint').onclick=()=>{if(won)return;let w=firstWrong();if(w===-1)return;placed=placed.slice(0,w);const free=all.find(x=>x.t===parts[w]&&!placed.includes(x.i));if(free)placed.push(free.i);if(solvedPic&&!$('#pic').textContent)$('#pic').textContent=solvedPic;draw();test();};
+ draw();
+}
+
+/* Lücken-Detektiv */
+function luecke(it){
+ const [t,a,o]=it;let tries=0;
+ v(`${head()}<section class="task"><div class="prompt">Welche Buchstaben fehlen?</div><div class="sent" id="st">${esc(t).replace('__','<span class="gap" id="gap">?</span>')}</div><div class="opts">${shuf([a,...o]).map(x=>`<button class="opt" data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div><div id="fb"></div></section>`);
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+  if(b.dataset.o===a){$('#gap').textContent=a;b.classList.add('yes');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);tone(true);markSolved();$('#fb').innerHTML=doneRow(praise()+' Lies den Satz noch einmal laut.');bindNext();}
+  else{tries++;b.classList.add('no');b.disabled=true;tone(false);toast(tries>1?'Sprich das Wort langsam. Kurz oder lang?':'Lies das Wort leise. Klingt das richtig?');}});
+}
+
+/* Namenwörter-Jagd */
+function nomen(s){
+ const ws=s.split(' ').map(w=>{const m=w.match(/^(\*?)([a-zäöüß]+)\*?([.!?,]?)$/);return{w:m[2],n:!!m[1],p:m[3],f:false}});
+ const need=ws.filter(x=>x.n).length;let found=0;
+ v(`${head()}<section class="task"><div class="prompt">Oh nein! Hier ist alles klein geschrieben. Tippe alle <b>Namenwörter</b> an.</div><div class="sent" id="st"></div><p class="note">Tipp: Kannst du <b>der</b>, <b>die</b> oder <b>das</b> davor sagen? Dann ist es ein Namenwort.</p><div class="note" id="cnt"></div><div id="fb"></div></section>`);
+ const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+ const draw=(fin)=>{$('#st').innerHTML=ws.map((x,i)=>`<button class="wd ${x.f?'found':''}" data-i="${i}">${esc((x.f||(fin&&i===0))?cap(x.w):x.w)}</button>${esc(x.p)}`).join(' ');$('#cnt').textContent=`Gefunden: ${found} von ${need}`;};
+ $('#st').onclick=e=>{const b=e.target.closest('.wd');if(!b||found===need)return;const x=ws[+b.dataset.i];if(x.f)return;
+  if(x.n){x.f=true;found++;tone(true);draw(found===need);if(found===need){markSolved();$('#fb').innerHTML=doneRow(praise()+' Auch am Satzanfang schreibt man groß!');bindNext();}}
+  else{tone(false);b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),600);toast('„'+x.w+'“ ist kein Namenwort. Probier es mit der, die oder das!');}};
+ draw(false);
+}
+
+/* Schatzinsel und Geschichten */
+function bildFrage(it,g){
+ const story=g==='gesch';
+ const q=story?it[1]:it[0],a=story?it[2]:it[1],o=story?it[3]:it[2];
+ const path=ses.list.map((_,k)=>`<span class="${k<ses.pos?'done':k===ses.pos?'here':''}">${k===ses.pos?'⛵':k===ses.list.length-1?'💎':''}</span>`).join('');
+ v(`${head()}<div class="path" aria-hidden="true">${path}</div><section class="task">${story?`<div class="story">${esc(it[0])}</div>`:''}<div class="prompt">${esc(q)}</div><div class="opts">${shuf([a,...o]).map(x=>`<button class="opt ${story?'txt':'pic'}" data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div><div id="fb"></div></section>`);
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+  if(b.dataset.o===a){b.classList.add('yes');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);tone(true);markSolved();$('#fb').innerHTML=doneRow(praise()+' Dein Boot segelt weiter!');bindNext();}
+  else{b.classList.add('no');b.disabled=true;tone(false);toast(story?'Lies die Geschichte noch einmal genau.':'Lies die Aufgabe noch einmal genau.');}});
+}
+
+function endSession(){
+ const g=GAMES[ses.g];confetti();tone(true);
+ const treasure=ses.g==='bild'||ses.g==='gesch';
+ v(`${top(g.ic+' '+g.t)}<section class="task"><div class="pic">${treasure?'💎🧰💎':'🏆'}</div><h2 style="font-size:36px;margin:6px 0">${treasure?'Du hast den Schatz gefunden!':'Runde geschafft!'}</h2><p class="prompt">Du hast ${ses.list.length} Aufgaben gelöst. ${ses.neu?`Dafür bekommst du ${ses.neu} neue Sterne ⭐`:'Diese Aufgaben kanntest du schon. Probier eine andere Runde für neue Sterne!'}</p>
+ <p class="note">Gelöst in diesem Spiel: ${(S.solved[ses.g]||[]).length} von ${g.items.length}</p>
+ <div class="row"><button class="btn green" id="ag">Noch eine Runde</button><button class="btn blue" id="hm">Zur Karte</button></div></section>`);
+ const k=ses.g;$('#ag').onclick=()=>startSession(k);$('#hm').onclick=home;
+}
+
+/* ---------- Album ---------- */
+function album(){
+ const t=total(),n=Math.min(STICKER.length,Math.floor(t/10)),rest=10-t%10;
+ v(`${top('🦊 Sticker-Album')}<p class="prompt" style="text-align:left;margin:0 0 14px">Du hast <b>${t} Sterne</b> und <b>${n} von ${STICKER.length}</b> Stickern. ${n<STICKER.length?`Noch ${rest} Sterne bis zum nächsten Sticker!`:'Du hast alle Sticker! 🏆'}</p><div class="album">${STICKER.map((s,i)=>`<div class="${i<n?'':'lock'}">${i<n?s:'❔'}</div>`).join('')}</div>`);
+}
+
+/* ---------- Erwachsene ---------- */
+function eltern(){
+ const rows=STUFEN.map((s,l)=>{const ids=[...Array(10)].map((_,k)=>l*10+k).filter(i=>S.dikt[i]);const st=ids.reduce((a,i)=>a+S.dikt[i],0);return `<tr><td>${l+1}. ${s}</td><td>${ids.length}/10</td><td>${st}/30</td></tr>`}).join('');
+ const gr=Object.entries(GAMES).map(([k,g])=>`<tr><td>${g.t}</td><td>${(S.solved[k]||[]).length}/${g.items.length}</td></tr>`).join('');
+ let armed=false;
+ v(`${top('👪 Für Erwachsene')}<section class="task" style="text-align:left">
+ <h3>Name des Kindes</h3><div class="row" style="justify-content:flex-start"><input id="nm" value="${esc(S.name)}" style="font:20px Andika,sans-serif;padding:8px 12px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink)"><button class="btn" id="sv">Speichern</button></div>
+ <h3>Diktate</h3><table><thead><tr><th>Stufe</th><th>Geschafft</th><th>Sterne</th></tr></thead><tbody>${rows}</tbody></table>
+ <h3>Spiele</h3><table><thead><tr><th>Spiel</th><th>Gelöst</th></tr></thead><tbody>${gr}</tbody></table>
+ <h3>Wichtig auf dem iPad</h3><p>Damit das Diktat ehrlich bleibt, unter <b>Einstellungen → Allgemein → Tastatur</b> die <b>Autokorrektur</b>, <b>Vorschläge</b> und <b>Auto-Großschreibung</b> ausschalten. Sonst verbessert die Tastatur die Fehler.</p>
+ <p>Für das Hör-Diktat braucht das Gerät eine deutsche Stimme. Wenn nichts zu hören ist: Ton lauter stellen, Stummschalter prüfen oder das Blitz-Diktat nehmen.</p>
+ <p class="note">Der Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Im privaten Modus oder nach dem Löschen der Website-Daten ist er weg.</p>
+ <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="rs">🗑️ Fortschritt zurücksetzen</button></div></section>`);
+ $('#sv').onclick=()=>{S.name=$('#nm').value.trim()||'Matvii';save();toast('Gespeichert!');};
+ $('#rs').onclick=()=>{if(!armed){armed=true;$('#rs').textContent='Wirklich alles löschen? Nochmal tippen';return;}S={name:S.name,dikt:{},solved:{},mode:S.mode};save();upd();toast('Fortschritt gelöscht.');eltern();};
+}
+
+upd();home();
+}
+</script>
+</body>
+</html>
